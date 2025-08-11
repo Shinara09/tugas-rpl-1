@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPLS 20234 - SMA Teknologi Maju</title>
+    <style>
+        /* CSS Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo-mpls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            flex-direction: column;
+        }
+        
+        .logo-mpls img {
+            height: 100px;
+            margin-bottom: 15px;
+        }
+        
+        nav {
+            background-color: #154273;
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        nav ul li a:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero-mpls {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('https://via.placeholder.com/1200x600?text=MPLS+2023');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: all 0.3s;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #3498db;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .jurusan-mpls {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            gap: 30px;
+        }
+        
+        .jurusan-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            width: 30%;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            border-top: 5px solid #3498db;
+        }
+        
+        .jurusan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .jurusan-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 3px solid #f1f1f1;
+        }
+        
+        .jurusan-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .jurusan-card p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+        
+        .gallery-mpls {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        .jadwal-mpls {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+        
+        .jadwal-mpls table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .jadwal-mpls th, .jadwal-mpls td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .jadwal-mpls th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .jadwal-mpls tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .jadwal-mpls tr:hover {
+            background-color: #f1f8ff;
+        }
+        
+        .form-mpls {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .jurusan-card {
+                width: 45%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .jurusan-card {
+                width: 100%;
+            }
+            
+            .form-mpls {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-mpls {
+                height: 400px;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-sekolah">
+            <img src="C:\Users\hp\Downloads\Tugas RPL\download__16_-removebg-preview.png" alt="Logo Sekolah">
+            <div>
+                <h1>MPLS 2023</h1>
+                <p>Masa Pengenalan Lingkungan Sekolah | SMA Teknologi Maju</p>
+            </div>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang MPLS</a></li>
+                <li><a href="#jurusan">Jurusan</a></li>
+                <li><a href="#jadwal">Jadwal</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#daftar">Pendaftaran</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="beranda">
+            <div class="hero-mpls">
+                <div class="hero-content">
+                    <h1>Selamat Datang Peserta MPLS 2023</h1>
+                    <p>Mari mengenal lebih dekat lingkungan sekolah, teman-teman baru, dan program jurusan yang tersedia di SMA Teknologi Maju</p>
+                    <a href="#daftar" class="btn">Daftar Sekarang</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="tentang" class="container">
+            <h2 class="section-title">Tentang MPLS</h2>
+            <div style="display: flex; align-items: center; gap: 40px; margin-bottom: 40px;">
+                <img src="C:\Users\hp\Downloads\Tugas RPL\download (17).jpg" alt="Kegiatan MPLS" style="width: 50%; border-radius: 15px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);">
+                <div>
+                    <p style="margin-bottom: 20px; font-size: 1.1rem;">MPLS (Masa Pengenalan Lingkungan Sekolah) adalah kegiatan yang diselenggarakan oleh sekolah untuk menyambut kedatangan peserta didik baru. Kegiatan ini bertujuan untuk:</p>
+                    <ul style="margin-left: 20px; font-size: 1.1rem;">
+                        <li style="margin-bottom: 10px;">Mengenalkan lingkungan sekolah</li>
+                        <li style="margin-bottom: 10px;">Membantu siswa beradaptasi dengan lingkungan baru</li>
+                        <li style="margin-bottom: 10px;">Memperkenalkan program jurusan yang tersedia</li>
+                        <li style="margin-bottom: 10px;">Membangun karakter siswa</li>
+                        <li>Menumbuhkan semangat belajar yang positif</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background-color: #e3f2fd; padding: 30px; border-radius: 15px; border-left: 5px solid #3498db;">
+                <h3 style="color: #2c3e50; margin-bottom: 15px;">Informasi Penting</h3>
+                <p style="margin-bottom: 10px;"><strong>Waktu Pelaksanaan:</strong> 10-14 Juli 2023</p>
+                <p style="margin-bottom: 10px;"><strong>Tempat:</strong> SMA Teknologi Maju, Jl. Pendidikan No. 123</p>
+                <p style="margin-bottom: 10px;"><strong>Pakaian:</strong> Seragam SMP (hari 1-2), Olahraga (hari 3), Bebas Rapih (hari 4-5)</p>
+                <p><strong>Pembawa:</strong> Alat tulis, botol minum, dan semangat belajar!</p>
+            </div>
+        </section>
+        
+        <section id="jurusan" class="container">
+            <h2 class="section-title">Program Jurusan</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem;">SMA Teknologi Maju menawarkan tiga program jurusan unggulan berbasis teknologi yang dapat Anda pilih. Berikut detail masing-masing jurusan:</p>
+            
+            <div class="jurusan-mpls">
+                <div class="jurusan-card">
+                    <img src="C:\Users\hp\Downloads\Tugas RPL\download (18).jpg" alt="Rekayasa Perangkat Lunak">
+                    <h3>RPL</h3>
+                    <p>Rekayasa Perangkat Lunak</p>
+                    <p>Mempelajari pengembangan aplikasi, pemrograman, dan sistem informasi.</p>
+                    <button class="btn" onclick="showJurusanDetail('RPL')">Detail Jurusan</button>
+                </div>
+                
+                <div class="jurusan-card">
+                    <img src="C:\Users\hp\Downloads\Tugas RPL\download (19).jpg" alt="Teknik Komputer dan Jaringan">
+                    <h3>TKJ</h3>
+                    <p>Teknik Komputer dan Jaringan</p>
+                    <p>Fokus pada perakitan komputer, jaringan, dan administrasi sistem.</p>
+                    <button class="btn" onclick="showJurusanDetail('TKJ')">Detail Jurusan</button>
+                </div>
+                
+                <div class="jurusan-card">
+                    <img src="C:\Users\hp\Downloads\Tugas RPL\download (20).jpg" alt="Desain Komunikasi Visual">
+                    <h3>DKV</h3>
+                    <p>Desain Komunikasi Visual</p>
+                    <p>Mempelajari desain grafis, animasi, dan produksi konten kreatif.</p>
+                    <button class="btn" onclick="showJurusanDetail('DKV')">Detail Jurusan</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="jadwal" class="container">
+            <h2 class="section-title">Jadwal MPLS</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem;">Berikut adalah jadwal lengkap kegiatan MPLS selama 5 hari:</p>
+            
+            <div class="jadwal-mpls">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hari/Tanggal</th>
+                            <th>Waktu</th>
+                            <th>Kegiatan</th>
+                            <th>Tempat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Senin, 10 Juli</td>
+                            <td>07.00-12.00</td>
+                            <td>Pembukaan, Pengenalan Sekolah</td>
+                            <td>Aula Sekolah</td>
+                        </tr>
+                        <tr>
+                            <td>Selasa, 11 Juli</td>
+                            <td>07.00-14.00</td>
+                            <td>Pengenalan Jurusan, Kunjungan Lab</td>
+                            <td>Ruang Kelas & Lab</td>
+                        </tr>
+                        <tr>
+                            <td>Rabu, 12 Juli</td>
+                            <td>07.00-15.00</td>
+                            <td>Outbond, Team Building</td>
+                            <td>Lapangan Sekolah</td>
+                        </tr>
+                        <tr>
+                            <td>Kamis, 13 Juli</td>
+                            <td>07.00-12.00</td>
+                            <td>Pembinaan Karakter</td>
+                            <td>Aula Sekolah</td>
+                        </tr>
+                        <tr>
+                            <td>Jumat, 14 Juli</td>
+                            <td>07.00-12.00</td>
+                            <td>Penutupan, Pentas Seni</td>
+                            <td>Aula Sekolah</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section id="galeri" class="container">
+            <h2 class="section-title">Galeri MPLS Tahun Lalu</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem;">Berikut beberapa momen seru dari pelaksanaan MPLS tahun sebelumnya:</p>
+            
+            <div class="gallery-mpls">
+                <div class="gallery-item">
+                    <img src="C:\Users\hp\Downloads\Tugas RPL\images (7).jpg" alt="Pembukaan MPLS">
+                    <div class="gallery-caption">Sesi Pembukaan MPLS</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\hp\Downloads\Tugas RPL\download (21).jpg" alt="Kunjungan Lab">
+                    <div class="gallery-caption">Kunjungan Laboratorium</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\hp\Downloads\Tugas RPL\download (22).jpg" alt="Kegiatan Outbond">
+                    <div class="gallery-caption">Kegiatan Outbond</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\hp\Downloads\Tugas RPL\download (23).jpg" alt="Penampilan Seni">
+                    <div class="gallery-caption">Penampilan Seni Siswa</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\hp\Downloads\Tugas RPL\download (24).jpg" alt="Penutupan MPLS">
+                    <div class="gallery-caption">Acara Penutupan</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="C:\Users\hp\Downloads\Tugas RPL\images (8).jpg" alt="Foto Bersama">
+                    <div class="gallery-caption">Foto Bersama</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="daftar" class="container">
+            <h2 class="section-title">Formulir Pendaftaran MPLS</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem;">Silakan isi formulir berikut untuk mendaftar sebagai peserta MPLS 2023. Pastikan data yang Anda isi benar dan lengkap.</p>
+            
+            <div class="form-mpls">
+                <form id="formPendaftaranMPLS">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="asal_sekolah">Asal Sekolah</label>
+                        <input type="text" id="asal_sekolah" name="asal_sekolah" required placeholder="Nama sekolah asal">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="contoh@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telepon">Nomor Telepon/WhatsApp</label>
+                        <input type="tel" id="telepon" name="telepon" required placeholder="081234567890">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Jenis Kelamin</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="laki" name="jenis_kelamin" value="Laki-laki" required>
+                                <label for="laki">Laki-laki</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="perempuan" name="jenis_kelamin" value="Perempuan">
+                                <label for="perempuan">Perempuan</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jurusan">Pilihan Jurusan</label>
+                        <select id="jurusan" name="jurusan" required>
+                            <option value="">-- Pilih Jurusan --</option>
+                            <option value="RPL">Rekayasa Perangkat Lunak (RPL)</option>
+                            <option value="TKJ">Teknik Komputer dan Jaringan (TKJ)</option>
+                            <option value="DKV">Desain Komunikasi Visual (DKV)</option>
+                            <option value="Belum Tahu">Belum Tahu/Masih Pertimbangkan</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="alasan">Alasan Memilih Jurusan Tersebut</label>
+                        <textarea id="alasan" name="alasan" required placeholder="Jelaskan alasan Anda memilih jurusan tersebut"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="kebutuhan_khusus">Kebutuhan Khusus (Jika Ada)</label>
+                        <input type="text" id="kebutuhan_khusus" name="kebutuhan_khusus" placeholder="Misal: alergi makanan, kondisi kesehatan tertentu">
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; padding: 15px; font-size: 1.1rem;">Daftar Sekarang</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 20px;">
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 15px;">Kontak Kami</h3>
+                    <p style="margin-bottom: 8px;"><i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 123, Kota Maju</p>
+                    <p style="margin-bottom: 8px;"><i class="fas fa-phone"></i> (021) 12345678</p>
+                    <p style="margin-bottom: 8px;"><i class="fas fa-envelope"></i> mpls@smatekmaju.sch.id</p>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 15px;">Sosial Media</h3>
+                    <p style="margin-bottom: 8px;"><i class="fab fa-instagram"></i> @smatekmaju</p>
+                    <p style="margin-bottom: 8px;"><i class="fab fa-facebook"></i> SMA Teknologi Maju</p>
+                    <p style="margin-bottom: 8px;"><i class="fab fa-youtube"></i> SMA Teknologi Maju Official</p>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 15px;">Tautan Cepat</h3>
+                    <p style="margin-bottom: 8px;"><a href="#beranda" style="color: white; text-decoration: none;">Beranda</a></p>
+                    <p style="margin-bottom: 8px;"><a href="#tentang" style="color: white; text-decoration: none;">Tentang MPLS</a></p>
+                    <p style="margin-bottom: 8px;"><a href="#jurusan" style="color: white; text-decoration: none;">Program Jurusan</a></p>
+                    <p><a href="#daftar" style="color: white; text-decoration: none;">Pendaftaran</a></p>
+                </div>
+            </div>
+            
+            <hr style="border: none; height: 1px; background-color: rgba(255, 255, 255, 0.3); margin: 20px 0;">
+            
+            <p>&copy; 2023 MPLS SMA Teknologi Maju. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Jurusan -->
+    <div id="jurusanModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.8); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background-color: white; padding: 30px; border-radius: 15px; max-width: 800px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative;">
+            <span onclick="closeModal()" style="position: absolute; top: 15px; right: 15px; font-size: 1.5rem; cursor: pointer; color: #7f8c8d;">&times;</span>
+            <h2 id="modalTitle" style="color: #2c3e50; margin-bottom: 20px;"></h2>
+            <div id="modalContent">
+                <p>Detail jurusan akan ditampilkan di sini.</p>
+            </div>
+            <button onclick="closeModal()" class="btn" style="margin-top: 20px;">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menampilkan detail jurusan
+        function showJurusanDetail(jurusan) {
+            const modal = document.getElementById('jurusanModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            // Data detail jurusan
+            const jurusanData = {
+                'RPL': {
+                    title: 'Rekayasa Perangkat Lunak (RPL)',
+                    content: `
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Apa itu RPL?</h3>
+                        <p style="margin-bottom: 20px;">Jurusan Rekayasa Perangkat Lunak (RPL) memfokuskan pada pengembangan kemampuan siswa dalam bidang pemrograman dan pengembangan perangkat lunak. Siswa akan belajar membuat berbagai jenis aplikasi mulai dari website, aplikasi mobile, hingga sistem informasi.</p>
+                        
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Materi Pembelajaran</h3>
+                        <ul style="margin-bottom: 20px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Pemrograman Dasar (Python, Java)</li>
+                            <li style="margin-bottom: 8px;">Pemrograman Web (HTML, CSS, JavaScript, PHP)</li>
+                            <li style="margin-bottom: 8px;">Pemrograman Mobile (Android, Flutter)</li>
+                            <li style="margin-bottom: 8px;">Basis Data (MySQL, MongoDB)</li>
+                            <li style="margin-bottom: 8px;">Pengembangan Game</li>
+                            <li style="margin-bottom: 8px;">UI/UX Design</li>
+                            <li>Manajemen Proyek Perangkat Lunak</li>
+                        </ul>
+                        
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Prospek Karir</h3>
+                        <ul style="margin-bottom: 20px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Web Developer</li>
+                            <li style="margin-bottom: 8px;">Mobile Developer</li>
+                            <li style="margin-bottom: 8px;">Game Developer</li>
+                            <li style="margin-bottom: 8px;">Software Engineer</li>
+                            <li style="margin-bottom: 8px;">UI/UX Designer</li>
+                            <li>System Analyst</li>
+                        </ul>
+                        
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Fasilitas</h3>
+                        <p>Laboratorium komputer dengan spesifikasi tinggi, akses internet cepat, software lisensi resmi, dan ruang kerja kolaboratif.</p>
+                    `
+                },
+                'TKJ': {
+                    title: 'Teknik Komputer dan Jaringan (TKJ)',
+                    content: `
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Apa itu TKJ?</h3>
+                        <p style="margin-bottom: 20px;">Jurusan Teknik Komputer dan Jaringan (TKJ) mempelajari tentang perakitan, perbaikan, dan perawatan komputer serta instalasi jaringan komputer. Siswa akan dibekali kemampuan untuk membangun dan mengelola infrastruktur jaringan.</p>
+                        
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Materi Pembelajaran</h3>
+                        <ul style="margin-bottom: 20px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Perakitan dan Perawatan Komputer</li>
+                            <li style="margin-bottom: 8px;">Jaringan Dasar</li>
+                            <li style="margin-bottom: 8px;">Administrasi Server (Windows & Linux)</li>
+                            <li style="margin-bottom: 8px;">Keamanan Jaringan</li>
+                            <li style="margin-bottom: 8px;">Jaringan Nirkabel</li>
+                            <li style="margin-bottom: 8px;">Internet of Things (IoT)</li>
+                            <li>Cloud Computing</li>
+                        </ul>
+                        
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Prospek Karir</h3>
+                        <ul style="margin-bottom: 20px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Network Engineer</li>
+                            <li style="margin-bottom: 8px;">System Administrator</li>
+                            <li style="margin-bottom: 8px;">IT Support</li>
+                            <li style="margin-bottom: 8px;">Network Security Specialist</li>
+                            <li style="margin-bottom: 8px;">IoT Developer</li>
+                            <li>Cloud Engineer</li>
+                        </ul>
+                        
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Fasilitas</h3>
+                        <p>Laboratorium jaringan dengan peralatan lengkap (router, switch, server), ruang praktik perakitan komputer, dan akses ke perangkat jaringan enterprise.</p>
+                    `
+                },
+                'DKV': {
+                    title: 'Desain Komunikasi Visual (DKV)',
+                    content: `
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Apa itu DKV?</h3>
+                        <p style="margin-bottom: 20px;">Jurusan Desain Komunikasi Visual (DKV) mempelajari tentang desain grafis, animasi, fotografi, dan produksi konten kreatif untuk media digital. Siswa akan mengembangkan kemampuan visual dan kreativitas dalam menyampaikan pesan.</p>
+                        
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Materi Pembelajaran</h3>
+                        <ul style="margin-bottom: 20px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Desain Grafis (Photoshop, Illustrator, CorelDraw)</li>
+                            <li style="margin-bottom: 8px;">Animasi 2D dan 3D (Blender, After Effects)</li>
+                            <li style="margin-bottom: 8px;">Fotografi Digital</li>
+                            <li style="margin-bottom: 8px;">Video Editing (Premiere Pro, DaVinci Resolve)</li>
+                            <li style="margin-bottom: 8px;">Desain Web</li>
+                            <li style="margin-bottom: 8px;">Tipografi</li>
+                            <li>Branding dan Identitas Visual</li>
+                        </ul>
+                        
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Prospek Karir</h3>
+                        <ul style="margin-bottom: 20px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Graphic Designer</li>
+                            <li style="margin-bottom: 8px;">Animator</li>
+                            <li style="margin-bottom: 8px;">Fotografer</li>
+                            <li style="margin-bottom: 8px;">Video Editor</li>
+                            <li style="margin-bottom: 8px;">Content Creator</li>
+                            <li>UI/UX Designer</li>
+                        </ul>
+                        
+                        <h3 style="color: #3498db; margin-bottom: 15px;">Fasilitas</h3>
+                        <p>Studio desain dengan iMac dan Wacom tablet, studio fotografi dengan lighting profesional, ruang editing video, dan perangkat lunak desain terkini.</p>
+                    `
+                }
+            };
+            
+            // Set konten modal berdasarkan jurusan yang dipilih
+            modalTitle.textContent = jurusanData[jurusan].title;
+            modalContent.innerHTML = jurusanData[jurusan].content;
+            
+            // Tampilkan modal
+            modal.style.display = 'flex';
+        }
+        
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            document.getElementById('jurusanModal').style.display = 'none';
+        }
+        
+        function validateForm() {
+            // Ambil nilai dari input
+            const nama = document.getElementById('nama').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const telepon = document.getElementById('telepon').value.trim();
+            
+    // Validasi Nama (huruf dan spasi saja)
+    const namaRegex = /^[a-zA-Z\s]+$/;
+    if (!namaRegex.test(nama)) {
+        alert('Nama hanya boleh mengandung huruf dan spasi');
+        document.getElementById('nama').focus();
+        return false;
+    }
+    
+    // Validasi Email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert('Format email tidak valid. Contoh: contoh@email.com');
+        document.getElementById('email').focus();
+        return false;
+    }
+    
+    // Validasi Telepon (angka saja, minimal 10 digit)
+    const teleponRegex = /^[0-9]{10,}$/;
+    if (!teleponRegex.test(telepon)) {
+        alert('Nomor telepon harus angka minimal 10 digit');
+        document.getElementById('telepon').focus();
+        return false;
+    }
+    
+    // Jika semua valid
+    alert('Pendaftaran berhasil!\n\nNama: ' + nama + '\nEmail: ' + email + '\nTelepon: ' + telepon);
+    return true;
+}
+
+// Event listener untuk form submission
+document.getElementById('formPendaftaranMPLS').addEventListener('submit', function(e) {
+    // Cegah form submit default
+    e.preventDefault();
+    
+    // Jalankan validasi
+    if (validateForm()) {
+        // Jika validasi berhasil, submit form
+        this.submit();
+        
+        // Atau lakukan AJAX request di sini jika diperlukan
+        // Contoh:
+        // fetch('endpoint-api', {
+        //     method: 'POST',
+        //     body: new FormData(this)
+        // }).then(...);
+    }
+});
+        
+        // Smooth scroll untuk navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
